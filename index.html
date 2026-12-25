@@ -6,7 +6,7 @@
 <title>Bible &amp; Beginnings Jeopardy</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%230c1fb8' stroke='%2302051f' stroke-width='3'/%3E%3Cpath d='M16 7v18M10 13h12' stroke='%23ffd24a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <!-- Fonts are optional: loaded without blocking the page, so the game works offline with system fonts. -->
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:wght@600;700&family=Libre+Baskerville:wght@700&family=Permanent+Marker&display=swap">
 <style>
 :root{
   --blue:#0c1fb8; --blue-hi:#2a43f0; --blue-lo:#060a50;
@@ -284,6 +284,49 @@ summary:hover{background:var(--page)}
   .tile:hover{transform:none}
 }
 </style>
+<style>
+/* DESIGN: TV Studio. A wall of blue monitors, contestant podiums, and clues that fill the screen. */
+:root{--display:"Anton",Impact,"Arial Narrow Bold",sans-serif;--body:"Archivo Narrow","Arial Narrow",system-ui,sans-serif;--radius:4px;--line:3px;--drop:0px;--muted:#4a559c}
+body{background:radial-gradient(90% 70% at 50% 0,#1a2bb0 0,#060a50 45%,#02051f 100%) fixed #02051f;color:#fff}
+h1,h2,h3{font-weight:400;letter-spacing:.01em}
+h1{text-transform:uppercase;line-height:1.08;text-shadow:4px 4px 0 #02051f}
+.eyebrow{color:var(--gold)} .intro{color:#c9d1ff}
+.card{box-shadow:none}
+.progress,.team{background:#0a1689;border-color:#5468ff;color:#fff}
+.saved{color:#c9d1ff} .saved circle{fill:#1fae63}
+.bar{background:#02051f;border-color:#5468ff;border-radius:0} .bar i{background:var(--gold)}
+.lead-card,.team.lead{background:var(--gold);color:var(--ink);border-color:#fff}
+#leadLine{font-weight:400}
+.btn{border-radius:4px;font-weight:400;letter-spacing:.03em;box-shadow:none!important;border-color:#fff}
+.btn.primary{background:var(--gold);color:var(--ink);border-color:var(--gold)} .btn.primary:hover{background:#ffe48f}
+.tabs .btn{background:transparent;color:#fff} .tabs .btn:hover{background:#0c1fb8} .tabs .btn[aria-current]{background:#fff;color:var(--ink)}
+:focus-visible{outline-color:#fff}
+.board{background:#02051f;padding:6px;gap:5px!important}
+.cat,.tile{border:0;border-radius:2px!important;background:linear-gradient(160deg,#1c33e0,#0c1fb8 45%,#0a18a0);box-shadow:inset 0 0 0 2px rgba(255,255,255,.1),inset 0 -10px 24px rgba(2,5,31,.35)!important}
+.cat span,.tile .top i,.tile small{display:none!important}
+.cat h3{text-transform:uppercase;font-weight:400;text-shadow:2px 2px 0 #02051f}
+.tile{--d:0px!important;align-items:center!important;font-weight:400;text-shadow:3px 3px 0 #02051f}
+.tile .top{justify-content:center!important}
+.tile:hover{transform:none;background:#2a43f0} .tile:active{background:#fff}
+.tile:disabled{background:#060a50;color:transparent;text-shadow:none}
+.round,.remove{box-shadow:none!important;border-color:var(--ink);color:var(--ink)}
+.team input{font-family:"Permanent Marker","Comic Sans MS",cursive;font-weight:400} .team input:hover,.team input:focus{color:var(--ink)}
+.score{font-weight:400;background:#02051f;color:#fff;padding:0 .26em!important;border-radius:3px!important;box-shadow:none!important} .team.lead .score{color:var(--gold)}
+.score.neg,.team.lead .score.neg{background:#02051f;color:var(--red)}
+#clue{width:100vw;height:100dvh;max-height:none;border:0;background:radial-gradient(circle at 50% 40%,#1c33e0,#0c1fb8 60%,#081280)}
+#clue[open]{display:flex;flex-direction:column;align-items:center;justify-content:safe center}
+#clueText{max-width:22ch;font-family:"Libre Baskerville",Georgia,serif;font-weight:700;text-transform:uppercase;line-height:1.35;text-shadow:3px 3px 0 #02051f}
+.badge{border-radius:3px;font-weight:400;letter-spacing:.03em} #answer:not(:empty){border-radius:3px;font-weight:400;padding:14px 40px}
+#editor,#confirm{border-color:#5468ff} #editor .btn,#confirm .btn{border-color:var(--ink)} #edError,details,.ed-cat input,.ed-cat textarea{border-radius:4px} summary{font-weight:400}
+@media (min-aspect-ratio:5/4) and (min-width:760px) and (min-height:480px){
+  .board{padding:calc(var(--u)*8);gap:calc(var(--u)*7)!important}
+  .cat h3{font-size:calc(var(--u)*34);line-height:1.15} .cat.wordy h3{font-size:calc(var(--u)*24)} .crowded .cat h3{font-size:calc(var(--u)*24)}
+  .tile{font-size:calc(var(--u)*74)} .tile.long{font-size:calc(var(--u)*56)} .crowded .tile{font-size:calc(var(--u)*44)}
+  .score{font-size:calc(var(--u)*46);line-height:1.3} #clueText{font-size:max(30px,calc(var(--u)*58))}
+  [data-view=play] .page{gap:calc(var(--u)*14)}
+}
+.team{border-radius:4px!important}
+</style>
 </head>
 <body>
 <main class="page">
@@ -495,8 +538,15 @@ function loadGame() {
 }
 loadGame();
 
+// Browsers very occasionally show a refreshed page an empty store even though the save is fine.
+// The page's history entry remembers that a game was saved, so in that case load once more.
+function rememberSave(retried) { try { history.replaceState({ saved: true, retried }, ""); } catch (e) {} }
+if (gameSaved) rememberSave(false);
+else if (history.state && history.state.saved && !history.state.retried) { rememberSave(true); location.reload(); }
+
 function saveGame() {
   canSave = gameSaved = store.set(GAME_KEY, { teams: teams.map(({ name, score }) => ({ name, score })), played: [...played] });
+  if (gameSaved) rememberSave(false);
 }
 
 /* ---------- Helpers ---------- */
@@ -784,6 +834,7 @@ function showView() {
   document.querySelectorAll(".tabs a").forEach(a => {
     if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  if (gameSaved) rememberSave(false);
   scrollTo(0, 0);
 }
 addEventListener("hashchange", showView);

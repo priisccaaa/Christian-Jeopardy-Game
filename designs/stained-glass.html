@@ -532,8 +532,15 @@ function loadGame() {
 }
 loadGame();
 
+// Browsers very occasionally show a refreshed page an empty store even though the save is fine.
+// The page's history entry remembers that a game was saved, so in that case load once more.
+function rememberSave(retried) { try { history.replaceState({ saved: true, retried }, ""); } catch (e) {} }
+if (gameSaved) rememberSave(false);
+else if (history.state && history.state.saved && !history.state.retried) { rememberSave(true); location.reload(); }
+
 function saveGame() {
   canSave = gameSaved = store.set(GAME_KEY, { teams: teams.map(({ name, score }) => ({ name, score })), played: [...played] });
+  if (gameSaved) rememberSave(false);
 }
 
 /* ---------- Helpers ---------- */
@@ -821,6 +828,7 @@ function showView() {
   document.querySelectorAll(".tabs a").forEach(a => {
     if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  if (gameSaved) rememberSave(false);
   scrollTo(0, 0);
 }
 addEventListener("hashchange", showView);
