@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible &amp; Beginnings Jeopardy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%230c1fb8' stroke='%2302051f' stroke-width='3'/%3E%3Cpath d='M16 7v18M10 13h12' stroke='%23ffd24a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- Fonts are optional: loaded without blocking the page, so the game works offline with system fonts. -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{
+  --blue:#0c1fb8; --blue-hi:#2a43f0; --blue-lo:#060a50;
+  --gold:#ffd24a; --ink:#02051f; --white:#fff; --page:#eef1ff;
+  --muted:#4a559c; --pale:#dfe4fb; --pale-line:#b7c0ec; --red:#ff3b3b; --green:#128a4a;
+  --line:4px; --drop:7px; --radius:26px;
+  --display:"Baloo 2","Arial Rounded MT Bold",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:600 17px/1.5 var(--body)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page{max-width:1120px;margin:0 auto;padding:48px 28px 72px}
+:focus-visible{outline:4px solid var(--blue-hi);outline-offset:3px}
+h2:focus{outline:none}
+
+/* ---- Sticker cards ---- */
+.card{background:var(--white);border:var(--line) solid var(--ink);border-radius:var(--radius);box-shadow:var(--drop) var(--drop) 0 var(--ink)}
+
+/* ---- Buttons ---- */
+.btn,.round,.tile,.remove{position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .1s,box-shadow .1s,background-color .1s}
+/* Keeps the click area still while a button moves, so edge clicks always register. */
+.btn:active::after,.round:active::after,.tile:hover::after,.tile:active::after{content:"";position:absolute;inset:-14px}
+.btn{--d:5px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:var(--line) solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink);box-shadow:var(--d) var(--d) 0 var(--ink);font:700 18px/1.2 var(--display)}
+.btn:hover{background:var(--page)}
+.btn:active{transform:translate(var(--d),var(--d));box-shadow:0 0 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--white);box-shadow:var(--d) var(--d) 0 var(--blue-hi)}
+.btn.primary:hover{background:var(--blue-lo)}
+.btn.primary:active{box-shadow:0 0 0 var(--blue-hi)}
+.row{display:flex;flex-wrap:wrap;gap:14px 16px}
+
+/* ---- Intro ---- */
+.eyebrow{color:var(--blue);font-weight:800;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(42px,7.4vw,76px);line-height:.98;letter-spacing:-.015em;margin:8px 0 16px}
+.intro{max-width:62ch;color:var(--muted);font-size:19px}
+
+/* ---- Progress and current scores ---- */
+.status{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px;margin:32px 0 52px}
+.progress{padding:22px 26px}
+.progress h2{display:flex;align-items:center;gap:10px;font-size:27px}
+.progress h2 svg{flex:none;width:32px;height:32px}
+.bar{overflow:hidden;background:var(--page);border:var(--line) solid var(--ink);border-radius:999px;height:28px}
+.bar i{display:block;height:100%;width:0;background:var(--blue-hi);transition:width .35s ease-out}
+.progress>.bar{margin:12px 0 20px}
+.cats{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.cats li{display:grid;grid-template:"emoji count" auto "name name" 1fr "bar bar" auto/1fr auto;gap:3px 6px;align-items:center}
+.cats .emoji{grid-area:emoji;font-size:21px;line-height:1.2}
+.cats .name{grid-area:name;align-self:start;font-size:12px;font-weight:800;line-height:1.25;letter-spacing:.05em;text-transform:uppercase;overflow-wrap:break-word}
+.cats .count{grid-area:count;font:700 16px/1 var(--display);font-variant-numeric:tabular-nums}
+.cats .bar{grid-area:bar;height:14px;border-width:3px}
+.cats .bar i{background:var(--gold)}
+.saved{display:flex;gap:8px;align-items:center;margin-top:18px;color:var(--muted);font-size:15px;line-height:1.35}
+.saved svg{flex:none;width:20px;height:20px}
+.lead-card{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px 26px;background:var(--gold)}
+.lead-card h2{font:800 14px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase}
+#leadLine{font:800 28px/1.12 var(--display);overflow-wrap:anywhere;text-wrap:balance}
+#savedNote{font-size:15px;line-height:1.4}
+
+/* ---- Board ---- */
+.section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-bottom:22px}
+.section-head h2{font-size:38px}
+.board{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:18px;margin-bottom:60px}
+.cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:112px;padding:12px 8px;text-align:center;background:var(--ink);border:var(--line) solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--blue-hi);color:var(--white)}
+.cat span{font-size:28px;line-height:1.1}
+.cat h3{max-width:100%;font-size:20px;font-weight:700;overflow-wrap:break-word;hyphens:auto}
+.tile{--d:6px;min-width:0;min-height:84px;padding:4px;border:var(--line) solid var(--ink);border-radius:22px;background:var(--blue);box-shadow:var(--d) var(--d) 0 var(--ink);color:var(--gold);font:800 38px/1 var(--display)}
+.tile.long{font-size:28px}
+.tile:hover{background:var(--blue-hi);transform:translate(-3px,-3px);box-shadow:calc(var(--d) + 3px) calc(var(--d) + 3px) 0 var(--ink)}
+.tile:active{transform:translate(var(--d),var(--d));box-shadow:0 0 0 var(--ink)}
+.tile:disabled{cursor:default;transform:none;background:var(--pale);border-color:var(--pale-line);box-shadow:none;color:#98a3dc}
+.tile:disabled::after{content:none}
+
+/* ---- Teams ---- */
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 24px}
+.team{position:relative;padding:16px 18px 20px;text-align:center}
+.team.lead{background:var(--gold)}
+.team input{display:block;width:calc(100% - 72px);margin:0 auto;padding:4px 6px;border:3px solid transparent;border-radius:14px;background:transparent;text-align:center;text-overflow:ellipsis;font:700 21px/1.2 var(--display);cursor:text}
+.team input:hover{border-color:var(--pale-line);background:var(--white)}
+.team input:focus{border-color:var(--ink);background:var(--white);outline:4px solid var(--blue-hi);outline-offset:1px}
+.score{display:inline-block;margin:8px 0 14px;padding:0 14px;border-radius:18px;font:800 50px/1.15 var(--display);font-variant-numeric:tabular-nums}
+.score.long{font-size:36px;line-height:1.6}
+.score.neg{color:var(--red)}
+.team.lead .score.neg{background:var(--white);box-shadow:0 0 0 3px var(--ink)}
+.team .row{justify-content:center}
+.round{--d:4px;width:52px;height:52px;padding:0;border:var(--line) solid var(--ink);border-radius:50%;background:var(--white);box-shadow:var(--d) var(--d) 0 var(--ink);font:800 28px/1 var(--display);display:grid;place-items:center}
+.round svg,.remove svg{display:block}
+.round:hover{background:var(--page)}
+.round:active{transform:translate(var(--d),var(--d));box-shadow:0 0 0 var(--ink)}
+.remove{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:3px solid var(--ink);border-radius:50%;background:var(--white)}
+.remove:hover{background:var(--ink);color:var(--white)}
+
+/* ---- Popups ---- */
+dialog{width:min(calc(100vw - 40px),var(--w));max-width:none;max-height:calc(100dvh - 48px);margin:auto;padding:30px;overflow:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(6,10,80,.66)}
+dialog[open]{animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}}
+#clue{--w:760px;--drop:9px;padding:36px;text-align:center;background:var(--blue);color:var(--white)}
+#clue :focus-visible{outline-color:var(--gold)}
+.badge{display:inline-block;padding:6px 20px;border:var(--line) solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink);font:700 18px/1.3 var(--display)}
+#clueText{margin:32px auto;max-width:24ch;font:700 clamp(27px,4.8vw,42px)/1.2 var(--display);overflow-wrap:anywhere;text-wrap:balance}
+#answer:not(:empty){margin-bottom:28px;padding:16px 20px;border:var(--line) solid var(--ink);border-radius:22px;background:var(--gold);color:var(--ink);font:800 clamp(24px,4vw,34px)/1.2 var(--display);overflow-wrap:anywhere}
+#clue .row{justify-content:center}
+#clueHint{margin-top:22px;font-size:15px;color:#d5dbff}
+#confirm{--w:470px}
+#confirm h2{font-size:29px;overflow-wrap:anywhere}
+#confirm p{margin:10px 0 22px;color:var(--muted)}
+.check{display:flex;gap:12px;align-items:center;margin:0 0 24px;font-weight:700;cursor:pointer}
+.check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--blue)}
+
+/* ---- Question editor ---- */
+#editor{--w:860px;padding:0;overflow:hidden}
+#editor form{display:flex;flex-direction:column;max-height:calc(100dvh - 56px)}
+.ed-head{padding:24px 28px 16px}
+.ed-head h2{font-size:32px}
+.ed-head p{color:var(--muted);font-size:16px}
+.ed-body{flex:1;min-height:0;overflow:auto;padding:6px 28px 22px}
+.ed-foot{padding:16px 28px 22px;border-top:var(--line) solid var(--ink);background:var(--page)}
+#edError{margin-bottom:14px;padding:10px 16px;border:3px solid var(--ink);border-radius:16px;background:var(--gold);font-weight:800;font-size:16px;line-height:1.35}
+details{margin-bottom:14px;border:var(--line) solid var(--ink);border-radius:20px}
+summary{display:flex;align-items:center;gap:10px;padding:12px 18px;font:700 20px/1.2 var(--display);cursor:pointer;list-style:none;border-radius:15px;overflow-wrap:anywhere}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;margin:-5px 4px 0 auto;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg)}
+details[open]>summary::after{margin-top:5px;transform:rotate(225deg)}
+summary:hover{background:var(--page)}
+.ed-cat{padding:4px 18px 18px}
+.ed-clue{display:grid;grid-template-columns:96px minmax(0,1.6fr) minmax(0,1fr);gap:12px;padding-top:16px}
+.ed-cat label{display:block;font-size:14px;font-weight:800;color:var(--muted)}
+.ed-cat input,.ed-cat textarea{display:block;width:100%;margin-top:4px;padding:9px 12px;border:3px solid var(--ink);border-radius:14px;background:var(--white);color:var(--ink);font:600 16px/1.4 var(--body)}
+.ed-cat textarea{height:78px;resize:vertical}
+.ed-cat [aria-invalid=true]{background:#fff3c9;border-style:dashed}
+.ed-foot .push{margin-left:auto}
+
+/* ---- Toast ---- */
+#toast{position:fixed;left:50%;bottom:24px;z-index:5;display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100vw - 32px);padding:12px 22px;transform:translateX(-50%);background:var(--ink);color:var(--white);border-radius:26px;font-weight:700}
+#toast button{flex:none;min-height:36px;padding:2px 14px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:700 16px/1.2 var(--display);cursor:pointer}
+
+/* ---- Tablet and phone ---- */
+@media (max-width:860px){
+  .status{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@media (max-width:640px){
+  :root{--line:3px;--drop:6px;--radius:22px}
+  body{font-size:16px}
+  .page{padding:30px 16px 56px}
+  .eyebrow{font-size:12px}
+  .intro{font-size:17px}
+  .status{margin:24px 0 40px}
+  .progress,.lead-card{padding:18px}
+  .progress h2{font-size:23px}
+  .cats{grid-template-columns:minmax(0,1fr);gap:10px}
+  .cats li{grid-template:"emoji name bar count" auto/26px minmax(0,1.25fr) minmax(0,1fr) 28px;gap:8px}
+  .cats .name{align-self:center}
+  .cats .count{text-align:right}
+  .section-head h2{font-size:32px}
+  .section-head .btn{font-size:16px;padding:8px 17px}
+  .board{gap:8px;margin-bottom:46px}
+  .cat{min-height:92px;padding:8px 1px;border-radius:15px;box-shadow:3px 3px 0 var(--blue-hi)}
+  .cat span{font-size:21px}
+  .cat h3{font-size:clamp(11px,3.4vw,15px);line-height:1.12;letter-spacing:-.01em}
+  .tile{--d:3px;min-height:62px;padding:0;border-radius:15px;font-size:clamp(16px,5.4vw,28px)}
+  .tile.long{font-size:clamp(12px,3.7vw,18px)}
+  .tile:hover{transform:none;box-shadow:var(--d) var(--d) 0 var(--ink)}
+  .tile:active{transform:translate(var(--d),var(--d));box-shadow:0 0 0 var(--ink)}
+  .tile:disabled{box-shadow:none;transform:none}
+  .teams{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+  .team{padding:46px 8px 18px}
+  .team input{width:100%;font-size:19px}
+  .score{font-size:38px;padding:0 8px}
+  .score.long{font-size:26px}
+  .team .row{gap:14px}
+  .remove{top:7px;right:7px}
+  dialog{padding:22px}
+  #clue{padding:26px 18px 28px}
+  .ed-head{padding:18px 18px 12px}
+  .ed-body{padding:4px 18px 16px}
+  .ed-foot{padding:14px 18px 20px}
+  .ed-foot .btn{min-height:44px;padding:6px 16px;font-size:16px}
+  .ed-foot .push{margin-left:0}
+  .ed-cat{padding:4px 14px 16px}
+  .ed-clue{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:20px}
+  .ed-clue label:first-child input{width:120px}
+}
+@media (max-width:359px){
+  .page{padding-inline:12px}
+  .board{gap:6px}
+  .cat h3{font-size:10.5px;letter-spacing:-.02em}
+  .cat{padding-inline:0}
+  .round{width:46px;height:46px}
+  .team .row{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .tile:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <p class="eyebrow">A friendly first look at Christianity</p>
+    <h1>Bible &amp; Beginnings Jeopardy</h1>
+    <p class="intro">Gather some friends, split into teams, and pick a clue. No prior knowledge is needed: the lower values are a gentle start, the higher ones are a stretch, and every answer teaches you something new.</p>
+  </header>
+
+  <div class="status">
+    <section class="card progress" aria-labelledby="progressTitle">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.2 6.8.8-5 4.6 1.3 6.7L12 17.2l-6 3.3 1.3-6.7-5-4.6 6.8-.8z" fill="#ffd24a" stroke="#02051f" stroke-width="2.2" stroke-linejoin="round"/></svg><span id="progressTitle"></span></h2>
+      <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
+      <ul class="cats" id="cats"></ul>
+      <p class="saved"><svg id="savedTick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#128a4a"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="savedLine"></span></p>
+    </section>
+    <section class="card lead-card" aria-labelledby="leadTitle">
+      <h2 id="leadTitle">Current scores</h2>
+      <p id="leadLine" role="status"></p>
+      <p id="savedNote" hidden></p>
+    </section>
+  </div>
+
+  <section aria-labelledby="boardTitle">
+    <div class="section-head">
+      <h2 id="boardTitle" tabindex="-1">Pick a clue</h2>
+      <div class="row">
+        <button class="btn" id="resetBtn" type="button">Reset board</button>
+        <button class="btn" id="editBtn" type="button">Edit questions</button>
+      </div>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section aria-labelledby="teamsTitle">
+    <div class="section-head">
+      <h2 id="teamsTitle" tabindex="-1">Teams</h2>
+      <button class="btn primary" id="addBtn" type="button">+ Add team</button>
+    </div>
+    <div class="teams" id="teams"></div>
+  </section>
+</main>
+
+<div id="toast" hidden><span id="toastText" role="status"></span><button type="button" id="toastBtn" hidden></button></div>
+
+<dialog class="card" id="clue" aria-labelledby="clueBadge" aria-describedby="clueText">
+  <p class="badge" id="clueBadge"></p>
+  <p id="clueText"></p>
+  <div id="answer" aria-live="polite"></div>
+  <div class="row">
+    <button class="btn primary" id="revealBtn" type="button">Reveal Answer</button>
+    <button class="btn" id="closeBtn" type="button">Close</button>
+  </div>
+  <p id="clueHint">Opened this by mistake? Close it before revealing and the tile stays in play.</p>
+</dialog>
+
+<dialog class="card" id="editor" aria-labelledby="editorTitle">
+  <form id="editorForm" novalidate autocomplete="off">
+    <div class="ed-head">
+      <h2 id="editorTitle">Edit questions</h2>
+      <p>Open a category to change its name, point values, clues and answers.</p>
+    </div>
+    <div class="ed-body" id="edBody"></div>
+    <div class="ed-foot">
+      <p id="edError" role="alert" hidden></p>
+      <div class="row">
+        <button class="btn primary" type="submit">Save</button>
+        <button class="btn" type="button" id="cancelBtn">Cancel</button>
+        <button class="btn push" type="button" id="restoreBtn">Restore original questions</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="card" id="confirm" role="alertdialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+  <h2 id="confirmTitle"></h2>
+  <p id="confirmText"></p>
+  <label class="check" id="confirmCheckRow"><input type="checkbox" id="confirmCheck"><span id="confirmCheckText"></span></label>
+  <div class="row">
+    <button class="btn primary" type="button" id="confirmYes"></button>
+    <button class="btn" type="button" id="confirmNo">Go back</button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* =====================================================================
+   DEFAULT_DATA: THE ORIGINAL QUESTIONS. EDIT THEM HERE.
+   - Each category has an emoji, a name and a list of clues.
+   - Each clue has a value (a number), a clue and an answer.
+   - Put text in "double quotes". For quote marks inside the text, use
+     curly ones (“ ”) as below.
+   - If you have also saved changes with the in-game "Edit questions"
+     button, those win. Press "Restore original questions" in the editor
+     to see what you change here.
+   ===================================================================== */
+const DEFAULT_DATA = [
+  {
+    emoji: "📖",
+    name: "The Good Book",
+    clues: [
+      { value: 100, clue: "This is the holy book of Christianity, made up of an Old Testament and a New Testament.", answer: "What is the Bible?" },
+      { value: 200, clue: "This is the first book of the Bible. It begins with God creating the world.", answer: "What is Genesis?" },
+      { value: 300, clue: "This book of 150 songs and prayers includes the line “The Lord is my shepherd.”", answer: "What is Psalms?" },
+      { value: 400, clue: "According to tradition, this doctor wrote the Book of Acts as well as the Gospel that bears his name.", answer: "Who is Luke?" },
+      { value: 500, clue: "The New Testament was originally written in this language.", answer: "What is Greek?" }
+    ]
+  },
+  {
+    emoji: "✝️",
+    name: "Meet Jesus",
+    clues: [
+      { value: 100, clue: "Christians celebrate the birth of Jesus on this holiday.", answer: "What is Christmas?" },
+      { value: 200, clue: "Jesus was born in this small town.", answer: "What is Bethlehem?" },
+      { value: 300, clue: "Jesus often taught with these short stories that carry a deeper lesson, such as “The Good Samaritan.”", answer: "What are parables?" },
+      { value: 400, clue: "This preacher, a relative of Jesus, baptized him in the Jordan River.", answer: "Who is John the Baptist?" },
+      { value: 500, clue: "This Roman governor sentenced Jesus to be crucified.", answer: "Who is Pontius Pilate?" }
+    ]
+  },
+  {
+    emoji: "🌊",
+    name: "Famous Stories",
+    clues: [
+      { value: 100, clue: "He built a huge boat to save his family and the animals from a great flood.", answer: "Who is Noah?" },
+      { value: 200, clue: "This young shepherd defeated the giant Goliath with a sling and a stone.", answer: "Who is David?" },
+      { value: 300, clue: "After running away from God, he spent three days inside a giant fish.", answer: "Who is Jonah?" },
+      { value: 400, clue: "Sold into slavery by his brothers, he rose to become Pharaoh’s second-in-command in Egypt.", answer: "Who is Joseph?" },
+      { value: 500, clue: "Saul, who later became known as Paul, was blinded by a light from heaven on the road to this city.", answer: "What is Damascus?" }
+    ]
+  },
+  {
+    emoji: "💬",
+    name: "Words to Know",
+    clues: [
+      { value: 100, clue: "Christians often end a prayer with this word, which means “let it be so.”", answer: "What is amen?" },
+      { value: 200, clue: "This word means “good news.” It is also the name for each of the four Bible books about the life of Jesus.", answer: "What is gospel?" },
+      { value: 300, clue: "This word means God’s love and forgiveness given as a free gift. A famous hymn calls it “amazing.”", answer: "What is grace?" },
+      { value: 400, clue: "This word describes one God in three persons: Father, Son, and Holy Spirit.", answer: "What is the Trinity?" },
+      { value: 500, clue: "This word names the belief that God became human in Jesus. It comes from the Latin for “made flesh.”", answer: "What is the Incarnation?" }
+    ]
+  },
+  {
+    emoji: "🙏",
+    name: "Christian Life",
+    clues: [
+      { value: 100, clue: "On this holiday, Christians celebrate Jesus rising from the dead.", answer: "What is Easter?" },
+      { value: 200, clue: "In this ceremony, water is used as a sign of a new life with God and of joining the church.", answer: "What is baptism?" },
+      { value: 300, clue: "In this practice, Christians share bread and wine (or grape juice) to remember Jesus’ last meal with his disciples.", answer: "What is Communion?" },
+      { value: 400, clue: "This season of prayer and fasting lasts 40 days and, for many churches, begins on Ash Wednesday.", answer: "What is Lent?" },
+      { value: 500, clue: "This statement of faith, named after a church council held in 325 AD, is still recited in many churches today.", answer: "What is the Nicene Creed?" }
+    ]
+  }
+];
+/* ===================== END OF DEFAULT_DATA ========================== */
+
+const GAME_KEY = "bible-beginnings.game.v1";
+const QUESTIONS_KEY = "bible-beginnings.questions.v1";
+const STEP = 100;              // how much the − and + buttons change a score
+const $ = id => document.getElementById(id);
+
+/* ---------- Storage (never throws, so the game works if it's blocked) ---------- */
+const store = {
+  get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } },
+  remove(key) { try { localStorage.removeItem(key); return true; } catch (e) { return false; } }
+};
+let canSave = store.set(GAME_KEY + ".test", 1) && store.remove(GAME_KEY + ".test");
+
+/* ---------- State ---------- */
+const copy = value => JSON.parse(JSON.stringify(value));
+const isText = v => typeof v === "string" && v.trim() !== "";
+const isValue = v => Number.isInteger(v) && v > 0;
+
+function validQuestions(d) {
+  return Array.isArray(d) && d.length === DEFAULT_DATA.length && d.every((cat, c) =>
+    cat && isText(cat.name) && Array.isArray(cat.clues) && cat.clues.length === DEFAULT_DATA[c].clues.length &&
+    cat.clues.every(q => q && isValue(q.value) && isText(q.clue) && isText(q.answer)));
+}
+function loadQuestions() {
+  const saved = store.get(QUESTIONS_KEY);
+  if (!validQuestions(saved)) return copy(DEFAULT_DATA);
+  return saved.map((cat, c) => ({ ...cat, emoji: DEFAULT_DATA[c].emoji }));
+}
+
+let data = loadQuestions();
+let played = new Set();        // "category-row" keys, such as "0-3"
+let nextId = 1;
+const makeTeam = (name, score = 0) => ({ id: nextId++, name, score });
+let teams = [makeTeam("Team 1"), makeTeam("Team 2")];
+let gameSaved = false, resumed = false;
+
+(function loadGame() {
+  const g = store.get(GAME_KEY);
+  if (!g || !Array.isArray(g.teams) || !Array.isArray(g.played)) return;
+  const good = g.teams.filter(t => t && isText(t.name) && Number.isFinite(t.score));
+  if (good.length) teams = good.map(t => makeTeam(t.name, t.score));
+  played = new Set(g.played.filter(k => {
+    const [c, r] = String(k).split("-");
+    return data[c] && data[c].clues[r];
+  }));
+  gameSaved = resumed = true;
+})();
+
+function saveGame() {
+  canSave = gameSaved = store.set(GAME_KEY, { teams: teams.map(({ name, score }) => ({ name, score })), played: [...played] });
+}
+
+/* ---------- Helpers ---------- */
+const money = n => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US");
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k.includes("-") ? node.setAttribute(k, v) : (node[k] = v);
+  node.append(...children);
+  return node;
+}
+function icon(path, size) {
+  const span = document.createElement("span");
+  span.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 20 20" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`;
+  return span.firstChild;
+}
+const PLUS = "M10 3v14M3 10h14", MINUS = "M3 10h14", CROSS = "M4 4l12 12M16 4L4 16";
+
+let toastTimer;
+function toast(text, label, action) {
+  clearTimeout(toastTimer);
+  $("toast").hidden = false;
+  $("toastText").textContent = text;
+  $("toastBtn").hidden = !label;
+  $("toastBtn").textContent = label || "";
+  $("toastBtn").onclick = () => { $("toast").hidden = true; if (action) action(); };
+  toastTimer = setTimeout(() => { $("toast").hidden = true; }, label ? 10000 : 4000);
+}
+
+function askConfirm({ title, text, yes, check, onYes }) {
+  $("confirmTitle").textContent = title;
+  $("confirmText").textContent = text;
+  $("confirmYes").textContent = yes;
+  $("confirmCheckRow").hidden = !check;
+  $("confirmCheckText").textContent = check || "";
+  $("confirmCheck").checked = false;
+  $("confirmYes").onclick = () => { $("confirm").close(); onYes($("confirmCheck").checked); };
+  $("confirm").showModal();
+  $("confirmNo").focus();
+}
+$("confirmNo").onclick = () => $("confirm").close();
+
+/* ---------- Board and progress ---------- */
+function renderBoard() {
+  document.documentElement.style.setProperty("--cols", data.length);
+  const nodes = [];
+  data.forEach((cat, c) => {
+    const head = el("div", { className: "cat" }, el("span", { textContent: cat.emoji, "aria-hidden": "true" }), el("h3", { textContent: cat.name }));
+    head.style.gridArea = `1/${c + 1}`;
+    nodes.push(head);
+    cat.clues.forEach((q, r) => {
+      const key = `${c}-${r}`, done = played.has(key), text = money(q.value);
+      const tile = el("button", {
+        type: "button", className: "tile" + (text.length > 4 ? " long" : ""), textContent: text, disabled: done,
+        "data-key": key, "aria-label": `${cat.name}, ${text}${done ? ", played" : ""}`
+      });
+      tile.style.gridArea = `${r + 2}/${c + 1}`;
+      tile.onclick = () => openClue(c, r);
+      nodes.push(tile);
+    });
+  });
+  $("board").replaceChildren(...nodes);
+  $("cats").replaceChildren(...data.map(cat => el("li", {},
+    el("span", { className: "emoji", textContent: cat.emoji, "aria-hidden": "true" }),
+    el("span", { className: "name", textContent: cat.name }),
+    el("span", { className: "count" }),
+    el("span", { className: "bar", "aria-hidden": "true" }, el("i")))));
+  updateStatus();
+}
+
+function updateStatus() {
+  const total = data.reduce((n, cat) => n + cat.clues.length, 0);
+  $("progressTitle").textContent = `${played.size} / ${total} tiles played`;
+  $("progressBar").style.width = `${played.size / total * 100}%`;
+  [...$("cats").children].forEach((li, c) => {
+    const size = data[c].clues.length, done = data[c].clues.filter((q, r) => played.has(`${c}-${r}`)).length;
+    li.querySelector(".count").textContent = `${done}/${size}`;
+    li.querySelector("i").style.width = `${done / size * 100}%`;
+  });
+  $("savedTick").style.display = canSave ? "" : "none";
+  $("savedLine").textContent = canSave ? "Your game is saved automatically." : "Saving is turned off in this browser, so keep this page open while you play.";
+
+  // Who is ahead?
+  const top = Math.max(...teams.map(t => t.score));
+  const leaders = teams.filter(t => t.score === top);
+  const names = leaders.map(t => t.name.trim() || "Unnamed team");
+  const over = played.size === total;
+  let line;
+  if (teams.length === 1) line = `Playing solo: ${names[0]} with ${money(top)}`;
+  else if (leaders.length === 1) line = over ? `Winner: ${names[0]} with ${money(top)}!` : `In the lead: ${names[0]} with ${money(top)}`;
+  else if (leaders.length === teams.length) line = `${teams.length === 2 ? "Both teams are" : "All teams are"} tied at ${money(top)}`;
+  else line = `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]} are tied for the lead at ${money(top)}`;
+  if ($("leadLine").textContent !== line) $("leadLine").textContent = line;
+  $("savedNote").hidden = !gameSaved;
+  $("savedNote").textContent = resumed ? "💾 Welcome back! Your saved game is right where you left it." : "💾 This game is saved on this device. You can refresh or come back later.";
+
+  teams.forEach(t => {
+    const card = $("team-" + t.id);
+    if (!card) return;
+    const score = card.querySelector(".score");
+    score.textContent = money(t.score);
+    score.className = "score" + (t.score < 0 ? " neg" : "") + (score.textContent.length > 6 ? " long" : "");
+    card.classList.toggle("lead", leaders.length === 1 && leaders[0] === t);
+  });
+}
+
+/* ---------- Clue popup ---------- */
+let current = null;
+function openClue(c, r) {
+  const q = data[c].clues[r];
+  current = { key: `${c}-${r}`, answer: q.answer };
+  $("clueBadge").textContent = `${data[c].emoji} ${data[c].name} · ${money(q.value)}`;
+  $("clueText").textContent = q.clue;
+  $("answer").textContent = "";
+  $("revealBtn").hidden = $("clueHint").hidden = false;
+  $("clue").showModal();
+  $("revealBtn").focus();
+}
+$("revealBtn").onclick = () => {
+  $("answer").textContent = current.answer;
+  $("closeBtn").focus();
+  $("revealBtn").hidden = $("clueHint").hidden = true;
+  played.add(current.key);
+  saveGame();
+  const tile = document.querySelector(`[data-key="${current.key}"]`);
+  tile.disabled = true;
+  tile.setAttribute("aria-label", tile.getAttribute("aria-label") + ", played");
+  updateStatus();
+};
+$("closeBtn").onclick = () => $("clue").close();
+$("clue").addEventListener("close", () => {
+  // A played tile can't hold focus, so move on to the next tile still in play.
+  const tiles = [...document.querySelectorAll(".tile")];
+  const at = tiles.findIndex(t => t.dataset.key === current.key);
+  const next = [...tiles.slice(at), ...tiles.slice(0, at)].find(t => !t.disabled);
+  (next || $("boardTitle")).focus({ preventScroll: true });
+});
+
+/* ---------- Teams ---------- */
+function renderTeams() {
+  $("teams").replaceChildren(...teams.map((t, i) => {
+    const name = el("input", { type: "text", value: t.name, maxLength: 24, spellcheck: false, "aria-label": `Name of team ${i + 1} (click to edit)` });
+    name.oninput = () => { t.name = name.value.trim() || `Team ${i + 1}`; saveGame(); updateStatus(); };
+    name.onblur = () => { name.value = t.name; };
+    name.onkeydown = e => { if (e.key === "Enter") name.blur(); };
+    const change = by => () => { t.score += by; saveGame(); updateStatus(); };
+    const remove = el("button", { type: "button", className: "remove", hidden: teams.length === 1, onclick: () => removeTeam(t), "aria-label": `Remove team ${i + 1}` }, icon(CROSS, 14));
+    return el("div", { className: "card team", id: "team-" + t.id }, name, el("div", { className: "score" }),
+      el("div", { className: "row" },
+        el("button", { type: "button", className: "round", onclick: change(-STEP), "aria-label": `Take ${STEP} from team ${i + 1}` }, icon(MINUS, 20)),
+        el("button", { type: "button", className: "round", onclick: change(STEP), "aria-label": `Give ${STEP} to team ${i + 1}` }, icon(PLUS, 20))),
+      remove);
+  }));
+  updateStatus();
+}
+$("addBtn").onclick = () => {
+  let n = teams.length + 1;
+  while (teams.some(t => t.name === `Team ${n}`)) n++;
+  teams.push(makeTeam(`Team ${n}`));
+  saveGame();
+  renderTeams();
+};
+function removeTeam(team) {
+  const go = () => {
+    teams = teams.filter(t => t !== team);
+    saveGame();
+    renderTeams();
+    $("teamsTitle").focus({ preventScroll: true });
+  };
+  if (team.score === 0) go();
+  else askConfirm({ title: `Remove ${team.name}?`, text: `They have ${money(team.score)}. Their score will be lost.`, yes: "Remove team", onYes: go });
+}
+
+$("resetBtn").onclick = () => askConfirm({
+  title: "Reset the board?",
+  text: "Every tile will be back in play. Your teams and their scores will stay as they are.",
+  check: "Also set all scores back to $0",
+  yes: "Reset board",
+  onYes: clearScores => {
+    played.clear();
+    if (clearScores) teams.forEach(t => { t.score = 0; });
+    resumed = false;
+    saveGame();
+    renderBoard();
+  }
+});
+
+/* ---------- Question editor ---------- */
+let editorBefore = "", editorDone = false;   // editorDone: closed by Save or Restore
+const editorFields = () => [...$("edBody").querySelectorAll("input,textarea")];
+const editorText = () => JSON.stringify(editorFields().map(f => f.value));
+
+function field(tag, label, kind, value) {
+  const input = el(tag, { value, "data-kind": kind });
+  if (kind === "value") input.inputMode = "numeric";
+  if (kind === "name") input.maxLength = 40;
+  return el("label", {}, label, input);
+}
+function openEditor() {
+  $("edBody").replaceChildren(...data.map((cat, c) => el("details", { open: c === 0 },
+    el("summary", {}, `${cat.emoji} ${cat.name}`),
+    el("div", { className: "ed-cat" },
+      field("input", "Category name", "name", cat.name),
+      ...cat.clues.map((q, r) => el("div", { className: "ed-clue", role: "group", "aria-label": `Clue ${r + 1}` },
+        field("input", "Points", "value", String(q.value)),
+        field("textarea", "Clue", "clue", q.clue),
+        field("textarea", "Answer", "answer", q.answer)))))));
+  editorBefore = editorText();
+  editorDone = false;
+  $("edError").hidden = true;
+  $("editor").showModal();
+  $("edBody").scrollTop = 0;
+  $("edBody").querySelector("summary").focus();
+}
+$("editBtn").onclick = openEditor;
+$("cancelBtn").onclick = () => $("editor").close();
+$("editor").addEventListener("close", () => {
+  // Leaving with unsaved edits is allowed, but give people a way back to them.
+  if (!editorDone && editorText() !== editorBefore)
+    toast("Your changes were not saved.", "Keep editing", () => $("editor").showModal());
+});
+$("edBody").addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
+
+const parsePoints = text => {
+  const t = text.trim().replace(/^\$\s*/, "").replace(/,/g, "");
+  return /^\d{1,6}$/.test(t) ? Number(t) : NaN;
+};
+$("editorForm").onsubmit = e => {
+  e.preventDefault();
+  const problems = new Set(), bad = [];
+  editorFields().forEach(f => {
+    const empty = !f.value.trim(), wrong = !empty && f.dataset.kind === "value" && !isValue(parsePoints(f.value));
+    if (empty) problems.add("Fill in every field, none can be empty.");
+    if (wrong) problems.add("Point values must be whole numbers above 0, such as 300.");
+    if (empty || wrong) { f.setAttribute("aria-invalid", "true"); bad.push(f); }
+    else f.removeAttribute("aria-invalid");
+  });
+  $("edError").hidden = !bad.length;
+  $("edError").textContent = `⚠️ ${[...problems].join(" ")}`;
+  if (bad.length) {
+    bad.forEach(f => { f.closest("details").open = true; });
+    bad[0].focus();
+    return;
+  }
+  data = [...$("edBody").children].map((box, c) => ({
+    emoji: data[c].emoji,
+    name: box.querySelector("[data-kind=name]").value.trim(),
+    clues: [...box.querySelectorAll(".ed-clue")].map(row => ({
+      value: parsePoints(row.querySelector("[data-kind=value]").value),
+      clue: row.querySelector("[data-kind=clue]").value.trim(),
+      answer: row.querySelector("[data-kind=answer]").value.trim()
+    }))
+  }));
+  const ok = store.set(QUESTIONS_KEY, data);
+  renderBoard();
+  editorDone = true;
+  $("editor").close();
+  toast(ok ? "Questions saved." : "Questions updated for now. This browser is blocking saving, so a refresh will undo them.");
+};
+$("restoreBtn").onclick = () => askConfirm({
+  title: "Restore original questions?",
+  text: "This replaces all your edited categories, clues and answers. Played tiles and scores are not affected.",
+  yes: "Restore questions",
+  onYes: () => {
+    store.remove(QUESTIONS_KEY);
+    data = copy(DEFAULT_DATA);
+    renderBoard();
+    editorDone = true;
+    $("editor").close();
+    toast("Original questions restored.");
+  }
+});
+
+renderBoard();
+renderTeams();
+</script>
+</body>
+</html>
