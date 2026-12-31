@@ -433,57 +433,46 @@ h1{text-transform:uppercase;line-height:1.08;text-shadow:4px 4px 0 #02051f}
 const DEFAULT_DATA = [
   {
     emoji: "📖",
-    name: "The Good Book",
+    name: "Books in the Bible",
     clues: [
-      { value: 100, clue: "This is the holy book of Christianity, made up of an Old Testament and a New Testament.", answer: "What is the Bible?" },
-      { value: 200, clue: "This is the first book of the Bible. It begins with God creating the world.", answer: "What is Genesis?" },
-      { value: 300, clue: "This book of 150 songs and prayers includes the line “The Lord is my shepherd.”", answer: "What is Psalms?" },
-      { value: 400, clue: "According to tradition, this doctor wrote the Book of Acts as well as the Gospel that bears his name.", answer: "Who is Luke?" },
-      { value: 500, clue: "The New Testament was originally written in this language.", answer: "What is Greek?" }
+      { value: 100, clue: "This book comes immediately after Daniel in the Old Testament and begins the Minor Prophets.", answer: "Hosea." },
+      { value: 200, clue: "This prophetic book contains Ezekiel's vision of a valley of very dry bones coming back to life.", answer: "Ezekiel. (Ezekiel 37)" },
+      { value: 300, clue: "Paul wrote this short letter asking its reader to welcome back Onesimus, a runaway slave, as a brother.", answer: "Philemon. (Philemon 10-16)" },
+      { value: 400, clue: "Most chapters of this book are acrostic poems mourning the destruction of Jerusalem.", answer: "Lamentations." },
+      { value: 500, clue: "Luke addressed his Gospel to Theophilus. This other New Testament book is also addressed to Theophilus.", answer: "Acts. (Luke 1:3; Acts 1:1)" }
     ]
   },
   {
-    emoji: "✝️",
-    name: "Meet Jesus",
+    emoji: "👥",
+    name: "Characters",
     clues: [
-      { value: 100, clue: "Christians celebrate the birth of Jesus on this holiday.", answer: "What is Christmas?" },
-      { value: 200, clue: "Jesus was born in this small town.", answer: "What is Bethlehem?" },
-      { value: 300, clue: "Jesus often taught with these short stories that carry a deeper lesson, such as “The Good Samaritan.”", answer: "What are parables?" },
-      { value: 400, clue: "This preacher, a relative of Jesus, baptized him in the Jordan River.", answer: "Who is John the Baptist?" },
-      { value: 500, clue: "This Roman governor sentenced Jesus to be crucified.", answer: "Who is Pontius Pilate?" }
+      { value: 100, clue: "She prayed in bitterness at Shiloh and promised to give her son to the LORD; he became the prophet Samuel.", answer: "Hannah. (1 Samuel 1)" },
+      { value: 200, clue: "She was a prophetess and judge of Israel who summoned Barak to battle against Sisera.", answer: "Deborah. (Judges 4:4-6)" },
+      { value: 300, clue: "When the Book of the Law was found in the temple, King Josiah's officials consulted this prophetess.", answer: "Huldah. (2 Kings 22:14)" },
+      { value: 400, clue: "This Ethiopian official in King Zedekiah's court rescued Jeremiah from a cistern with ropes and old rags.", answer: "Ebed-Melech. (Jeremiah 38:7-13)" },
+      { value: 500, clue: "He was Jeremiah's scribe, who wrote down the prophet's words on a scroll that King Jehoiakim later burned.", answer: "Baruch. (Jeremiah 36)" }
     ]
   },
   {
-    emoji: "🌊",
-    name: "Famous Stories",
+    emoji: "🔥",
+    name: "Events",
     clues: [
-      { value: 100, clue: "He built a huge boat to save his family and the animals from a great flood.", answer: "Who is Noah?" },
-      { value: 200, clue: "This young shepherd defeated the giant Goliath with a sling and a stone.", answer: "Who is David?" },
-      { value: 300, clue: "After running away from God, he spent three days inside a giant fish.", answer: "Who is Jonah?" },
-      { value: 400, clue: "Sold into slavery by his brothers, he rose to become Pharaoh’s second-in-command in Egypt.", answer: "Who is Joseph?" },
-      { value: 500, clue: "Saul, who later became known as Paul, was blinded by a light from heaven on the road to this city.", answer: "What is Damascus?" }
+      { value: 100, clue: "God spoke to Moses from this, which burned but was not consumed.", answer: "The burning bush. (Exodus 3:2)" },
+      { value: 200, clue: "In the wilderness, Moses lifted this up on a pole, and everyone bitten by snakes who looked at it lived.", answer: "A bronze serpent. (Numbers 21:8-9)" },
+      { value: 300, clue: "After the Philistines captured the ark, this idol fell face down before it, and its head and hands broke off.", answer: "Dagon. (1 Samuel 5:3-4)" },
+      { value: 400, clue: "In one night, the angel of the LORD struck down 185,000 men in this king's camp as he threatened Jerusalem.", answer: "Sennacherib (king of Assyria). (2 Kings 19:35)" },
+      { value: 500, clue: "During Paul's long teaching in Troas, this young man fell asleep in a window, fell to his death, and was raised back to life.", answer: "Eutychus. (Acts 20:9-12)" }
     ]
   },
   {
-    emoji: "💬",
-    name: "Words to Know",
+    emoji: "🌱",
+    name: "Parables",
     clues: [
-      { value: 100, clue: "Christians often end a prayer with this word, which means “let it be so.”", answer: "What is amen?" },
-      { value: 200, clue: "This word means “good news.” It is also the name for each of the four Bible books about the life of Jesus.", answer: "What is gospel?" },
-      { value: 300, clue: "This word means God’s love and forgiveness given as a free gift. A famous hymn calls it “amazing.”", answer: "What is grace?" },
-      { value: 400, clue: "This word describes one God in three persons: Father, Son, and Holy Spirit.", answer: "What is the Trinity?" },
-      { value: 500, clue: "This word names the belief that God became human in Jesus. It comes from the Latin for “made flesh.”", answer: "What is the Incarnation?" }
-    ]
-  },
-  {
-    emoji: "🙏",
-    name: "Christian Life",
-    clues: [
-      { value: 100, clue: "On this holiday, Christians celebrate Jesus rising from the dead.", answer: "What is Easter?" },
-      { value: 200, clue: "In this ceremony, water is used as a sign of a new life with God and of joining the church.", answer: "What is baptism?" },
-      { value: 300, clue: "In this practice, Christians share bread and wine (or grape juice) to remember Jesus’ last meal with his disciples.", answer: "What is Communion?" },
-      { value: 400, clue: "This season of prayer and fasting lasts 40 days and, for many churches, begins on Ash Wednesday.", answer: "What is Lent?" },
-      { value: 500, clue: "This statement of faith, named after a church council held in 325 AD, is still recited in many churches today.", answer: "What is the Nicene Creed?" }
+      { value: 100, clue: "Jesus compared the kingdom of heaven to this tiny seed that grows into the largest of garden plants.", answer: "A mustard seed. (Matthew 13:31-32)" },
+      { value: 200, clue: "In this parable, a woman lights a lamp and sweeps her house searching for one of ten silver coins.", answer: "The Lost Coin. (Luke 15:8-10)" },
+      { value: 300, clue: "This man planned to tear down his barns and build bigger ones, but God called him a fool that very night.", answer: "The Rich Fool. (Luke 12:16-21)" },
+      { value: 400, clue: "A servant forgiven 10,000 talents refused to forgive a fellow servant who owed him this much smaller amount.", answer: "100 denarii. (Matthew 18:23-35)" },
+      { value: 500, clue: "In the parable of the shrewd manager, he reduced a debt of 100 measures of olive oil to 50, and 100 measures of wheat to this.", answer: "80 measures. (Luke 16:6-7)" }
     ]
   }
 ];
